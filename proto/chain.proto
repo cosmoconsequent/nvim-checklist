@@ -1,0 +1,7 @@
+syntax = "proto3";
+package scratch.v1;
+message Chain {
+      repeated double x = 1;
+  repeated double v = 1;
+  Missing m = 3;
+}

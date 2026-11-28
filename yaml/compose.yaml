@@ -1,0 +1,4 @@
+services:
+  app:
+      image: alpine
+      bogus_key: 1

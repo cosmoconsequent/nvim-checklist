@@ -1,0 +1,4 @@
+== ~/Projects/scratch/web/style.css  [ft=css]
+  lsp    cssls  root=~/Projects/scratch/web
+  diag E [biomejs|biomejs] L1 lint/correctness/noUnknownProperty: Unknown property is not allowed.
+  format [biome-check] lsp=false ok=true changed=true 

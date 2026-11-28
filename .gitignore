@@ -1,0 +1,12 @@
+.cache/
+build/
+compile_commands.json
+a.out
+
+target/
+
+.venv/
+.pytest_cache/
+__pycache__/
+
+node_modules/

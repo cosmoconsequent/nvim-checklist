@@ -1,0 +1,6 @@
+{
+  "name": "scratch-web",
+  "version": "0.1.0",
+  "privte": true,
+  "type": "module"
+}

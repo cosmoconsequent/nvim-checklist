@@ -1,0 +1,9 @@
+== ~/Projects/scratch/python/main.py  [ft=python]
+  lsp    pyrefly  root=~/Projects/scratch/python
+  diag W [ruff|ruff] L1 I001: Import block is un-sorted or un-formatted
+  diag W [ruff|ruff] L1 F401: `sys` imported but unused
+  diag W [ruff|ruff] L2 F401: `os` imported but unused
+  diag E [Pyrefly|nvim.lsp.pyrefly.1] L5 bad-assignment: `Literal['s']` is not assignable to `int`
+  diag H~ [Pyrefly|nvim.lsp.pyrefly.1] L1 unused-import: Import `sys` may be unused
+  diag H~ [Pyrefly|nvim.lsp.pyrefly.1] L2 unused-import: Import `os` may be unused
+  format [ruff_fix,ruff_organize_imports,ruff_format] lsp=false ok=true changed=true 

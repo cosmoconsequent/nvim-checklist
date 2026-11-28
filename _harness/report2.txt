@@ -1,0 +1,45 @@
+== ~/Projects/scratch/lua/init.lua  [ft=lua]
+  lsp    lua_ls  root=nil
+  format [stylua] lsp=false ok=true changed=true 
+== ~/Projects/scratch/python/main.py  [ft=python]
+  lsp    pyrefly  root=~/Projects/scratch/python
+  diag W [ruff|ruff] L1 I001: Import block is un-sorted or un-formatted
+  diag W [ruff|ruff] L1 F401: `sys` imported but unused
+  diag W [ruff|ruff] L2 F401: `os` imported but unused
+  diag H~ [Pyrefly|nvim.lsp.pyrefly.1] L1 unused-import: Import `sys` may be unused
+  diag H~ [Pyrefly|nvim.lsp.pyrefly.1] L2 unused-import: Import `os` may be unused
+  format [ruff_fix,ruff_organize_imports,ruff_format] lsp=false ok=true changed=true 
+== ~/Projects/scratch/web/a.ts  [ft=typescript]
+  lsp    tsc  root=~/Projects/scratch/web
+  diag E [biomejs|biomejs] L2 lint/correctness/noUnusedVariables:  Using == may be unsafe if you are relying on type coercion.
+  diag E [ts|nvim.lsp.tsc.1.typescript] L1 2322: Type 'string' is not assignable to type 'number'.
+  format [biome-check] lsp=false ok=true changed=true 
+== ~/Projects/scratch/web/bad/package.json  [ft=json]
+  lsp    jsonls  root=nil
+  diag W [nil|nvim.lsp.jsonls.1.nil] L3 nil: Incorrect type. Expected "string".
+  diag W [nil|nvim.lsp.jsonls.1.nil] L4 nil: Incorrect type. Expected "boolean".
+  format [biome-check] lsp=false ok=true changed=false 
+== ~/Projects/scratch/toml/Cargo.toml  [ft=toml]
+  lsp    tombi  root=nil
+  diag E [Tombi|nvim.lsp.tombi.1.tombi] L4 type-mismatch: expected a value of type String, but found Integer
+  diag E [Tombi|nvim.lsp.tombi.1.tombi] L4 type-mismatch: expected a value of type Table, but found Integer
+  diag E [Tombi|nvim.lsp.tombi.1.tombi] L5 key-not-allowed: "bogus" is not allowed
+  format [tombi] lsp=false ok=true changed=false 
+== ~/Projects/scratch/c2/main.c  [ft=c]
+  lsp    clangd  root=~/Projects/scratch/c2
+  diag W [clang-tidy|nvim.lsp.clangd.1] L1 misc-use-internal-linkage: Function 'helper' can be made static to enforce internal linkage (fix available)
+  format [clang-format] lsp=false ok=true changed=false 
+== ~/Projects/scratch/go2/main.go  [ft=go]
+  lsp    gopls  root=~/Projects/scratch/go2
+  diag W [errcheck|golangcilint] L6 nil: Error return value of `os.Remove` is not checked
+  format [goimports] lsp=false ok=true changed=false 
+== ~/Projects/scratch/rust2/src/lib.rs  [ft=rust]
+  lsp    rust-analyzer  root=~/Projects/scratch/rust2
+  diag W [clippy|nvim.lsp.rust-analyzer.1] L2 needless_return: unneeded `return` statement for further information visit https://rust-lang.github.io/rust
+  diag H [clippy|nvim.lsp.rust-analyzer.1] L2 needless_return: remove `return`: `left + right`
+  format [rustfmt] lsp=false ok=true changed=false 
+== ~/Projects/scratch/web/style.css  [ft=css]
+  lsp    cssls  root=~/Projects/scratch/web
+  diag E [biomejs|biomejs] L1 lint/correctness/noUnknownProperty:  Unknown property is not allowed.
+  diag W [css|nvim.lsp.cssls.1.nil] L1 unknownProperties: Unknown property: 'colr'
+  format [biome-check] lsp=false ok=true changed=true 
