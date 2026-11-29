@@ -1,0 +1,17 @@
+== ~/Projects/nvim-checklist/web/a.ts  [ft=typescript]
+  lsp    tsc  root=~/Projects/nvim-checklist
+  diag W [biomejs|biomejs] L2 lint/correctness/noUnusedVariables: This variable unused is unused.
+  diag E [biomejs|biomejs] L3 lint/suspicious/noDoubleEquals: Using == may be unsafe if you are relying on type coercion.
+  diag E [ts|nvim.lsp.tsc.1.typescript] L1 2322: Type 'string' is not assignable to type 'number'.
+  format [biome-check] lsp=false ok=true changed=true 
+a.ts 2:5-2:5 lint/correctness/noUnusedVariables |  Using == may be unsafe if you are relying on type coercion.
+== ~/Projects/nvim-checklist/web/a.js  [ft=javascript]
+  lsp    tsc  root=~/Projects/nvim-checklist
+  diag E [biomejs|biomejs] L2 lint/suspicious/noDoubleEquals: Using == may be unsafe if you are relying on type coercion.
+  format [biome-check] lsp=false ok=true changed=true 
+a.js 2:7-2:7 lint/suspicious/noDoubleEquals |  Using == may be unsafe if you are relying on type coercion.
+== ~/Projects/nvim-checklist/web/style.css  [ft=css]
+  lsp    cssls  root=~/Projects/nvim-checklist/web
+  diag E [biomejs|biomejs] L1 lint/correctness/noUnknownProperty: Unknown property is not allowed.
+  format [biome-check] lsp=false ok=true changed=true 
+style.css 1:19-1:19 lint/correctness/noUnknownProperty |  Unknown property is not allowed.
