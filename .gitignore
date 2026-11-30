@@ -10,3 +10,6 @@ target/
 __pycache__/
 
 node_modules/
+
+dist/
+*.tsbuildinfo
