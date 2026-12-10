@@ -7,7 +7,13 @@ from statistics import mean, median
 def summarize(values: list[float]) -> dict[str, float]:
     if not values:
         raise ValueError("no values")
-    return {"min": min(values), "max": max(values), "mean": mean(values), "median": median(values)}
+
+    return {
+        "min": min(values),
+        "max": max(values),
+        "mean": mean(values),
+        "median": median(values),
+    }
 
 
 def main() -> None:
