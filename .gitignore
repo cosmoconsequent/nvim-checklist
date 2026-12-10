@@ -2,6 +2,8 @@
 build/
 compile_commands.json
 a.out
+run/c/core
+Testing/
 
 target/
 
@@ -13,3 +15,5 @@ node_modules/
 
 dist/
 *.tsbuildinfo
+
+.claude/
