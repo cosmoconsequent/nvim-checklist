@@ -1,0 +1,353 @@
+== c/main.c [c]
+  lsp    clangd
+  diag   L004 warn  clang: -Wunused-variable
+  diag   L005 error clang: -Wint-conversion
+  diag   L005 warn  clang: -Wunused-variable
+  format clang-format
+  | #include <stdio.h>
+  | int helper(int a) { return a * 2; }
+  | int main(void) {
+  |   int unused;
+  |   char *s = 42;
+  |   printf("%d\n", helper(1));
+  |   return 0;
+  | }
+== c-tidy/main.c [c]
+  lsp    clangd
+  diag   L001 warn  clang-tidy: misc-use-internal-linkage
+  format clang-format
+  | int helper(int a) { return a * 2; }
+  | int main(void) { return helper(1); }
+== cpp/main.cpp [cpp]
+  lsp    clangd
+  diag   L005 error clang: init_conversion_failed
+  diag   L006 warn  clang: -Wsign-compare
+  format clang-format
+  | #include <cstdio>
+  | #include <vector>
+  | int main() {
+  |   std::vector<int> v{1, 2, 3};
+  |   int x = "nope";
+  |   for (int i = 0; i < v.size(); i++)
+  |     std::printf("%d\n", v[i]);
+  |   return 0;
+  | }
+== cmake/CMakeLists.txt [cmake]
+  lsp    neocmake
+  diag   L004 warn  ?: [C0301] Line too long (121/80)
+  format gersemi
+  | cmake_minimum_required(VERSION 3.25)
+  | project(demo LANGUAGES C)
+  | add_executable(demo main.c)
+  | target_compile_options(
+  |     demo
+  |     PRIVATE
+  |         -Wall
+  |         -Wextra
+  |         -Wpedantic
+  |         -Wshadow
+  |         -Wconversion
+  |         -Wdouble-promotion
+  |         -Wnull-dereference
+  | )
+== rust/src/lib.rs [rust]
+  lsp    rust-analyzer
+  diag   L005 error rust-analyzer: E0308
+  diag   L005 error rustc: E0308
+  diag   L005 hint  rustc: E0308
+  format rustfmt
+  | pub fn add(left: u64, right: u64) -> u64 {
+  |     return left + right;
+  | }
+  | 
+  | pub fn bad() -> u64 {
+  |     let s: u64 = "str";
+  |     s
+  | }
+  | 
+  | #[cfg(test)]
+  | mod tests {
+  |     use super::*;
+  |     #[test]
+  |     fn it_works() {
+  |         assert_eq!(add(2, 2), 4);
+  |     }
+  | }
+== rust-clippy/src/lib.rs [rust]
+  lsp    rust-analyzer
+  diag   L002 hint  clippy: needless_return
+  diag   L002 warn  clippy: needless_return
+  format rustfmt
+  | pub fn add(left: u64, right: u64) -> u64 {
+  |     return left + right;
+  | }
+== go/main.go [go]
+  lsp    gopls
+  diag   L001 warn  typecheck: : # example.com/scratch ./main.go:4:2: undefined:
+  diag   L004 error compiler: UndeclaredName
+  diag   L005 error compiler: IncompatibleAssign
+  diag   L006 error compiler: UndeclaredName
+  format goimports
+  | package main
+  | 
+  | import (
+  | 	"fmt"
+  | 	"os"
+  | )
+  | 
+  | func main() {
+  | 	os.Remove("x")
+  | 	var n int = "s"
+  | 	fmt.Println(n)
+  | }
+== go-lint/main.go [go]
+  lsp    gopls
+  diag   L006 warn  errcheck: Error return value of `os.Remove` is not checked
+  format goimports
+  | package main
+  | 
+  | import "os"
+  | 
+  | func main() {
+  | 	os.Remove("x")
+  | }
+== python/main.py [python]
+  lsp    pyrefly
+  diag   L001 hint  Pyrefly: unused-import
+  diag   L001 warn  ruff: F401
+  diag   L001 warn  ruff: I001
+  diag   L002 hint  Pyrefly: unused-import
+  diag   L002 warn  ruff: F401
+  format ruff_fix, ruff_organize_imports, ruff_format
+  | def add(a: int, b: int) -> int:
+  |     return a + b
+  | 
+  | 
+  | x: int = "s"
+  | print(add(1, 2))
+== python-typed/main.py [python]
+  lsp    pyrefly
+  diag   L001 hint  Pyrefly: unused-import
+  diag   L001 warn  ruff: F401
+  diag   L001 warn  ruff: I001
+  diag   L002 hint  Pyrefly: unused-import
+  diag   L002 warn  ruff: F401
+  diag   L005 error Pyrefly: bad-assignment
+  format ruff_fix, ruff_organize_imports, ruff_format
+  | def add(a: int, b: int) -> int:
+  |     return a + b
+  | 
+  | 
+  | x: int = "s"
+  | print(add(1, 2))
+== lua/init.lua [lua]
+  lsp    lua_ls
+  diag   L001 hint  Lua Diagnostics.: unused-local
+  diag   L002 warn  Lua Diagnostics.: undefined-global
+  diag   L003 hint  Lua Diagnostics.: unused-function
+  diag   L003 hint  Lua Diagnostics.: unused-local
+  format stylua
+  | local t = { a = 1, b = 2 }
+  | print(undefined_global)
+  | local function f(x)
+  |   return x
+  | end
+== bash/script.sh [sh]
+  lsp    bashls
+  diag   L003 error shellcheck: SC2070
+  diag   L003 info  shellcheck: SC2086
+  diag   L004 info  shellcheck: SC2086
+  format shfmt
+  | #!/usr/bin/env bash
+  | name=$1
+  | if [ -n $name ]; then
+  |   echo $name
+  | fi
+  | case $name in
+  | a) echo a ;;
+  | esac
+== web/a.ts [typescript]
+  lsp    tsc
+  diag   L001 error ts: 2322
+  diag   L002 warn  biomejs: lint/correctness/noUnusedVariables
+  diag   L003 error biomejs: lint/suspicious/noDoubleEquals
+  format biome-check
+  | const n: number = "s";
+  | var unused = 1;
+  | if (n == 1) {
+  |   console.log(n);
+  | }
+== web/App.tsx [typescriptreact]
+  lsp    tsc
+  diag   L002 error ts: 2322
+  diag   L003 error ts: 2875
+  diag   L003 error ts: 7026
+  diag   L003 error ts: 7026
+  format biome-check
+  | export function App() {
+  |   const n: number = "s";
+  |   return <div>{n}</div>;
+  | }
+== web/a.js [javascript]
+  lsp    tsc
+  diag   L002 error biomejs: lint/suspicious/noDoubleEquals
+  format biome-check
+  | var x = 1;
+  | if (x == 1) {
+  |   console.log(x);
+  | }
+== web/index.html [html]
+  lsp    superhtml
+  diag   L002 error biomejs: lint/a11y/useHtmlLang
+  diag   L004 error biomejs: parse
+  diag   L004 error html parser: missing_end_tag
+  diag   L005 error biomejs: parse
+  diag   L005 error biomejs: parse
+  diag   L006 error biomejs: parse
+  format biome-check
+  | <!doctype html>
+  | <html><head><title>t</title></head>
+  | <body>
+  |       <div><p>hi</div>
+  | </body></html>
+== web/page.html [html]
+  lsp    superhtml
+  diag   L002 error biomejs: lint/a11y/useHtmlLang
+  diag   L004 error biomejs: lint/correctness/noUnknownProperty
+  diag   L006 error html parser: duplicate_id
+  diag   L007 error html parser: invalid_attr_value
+  format biome-check
+  | <!doctype html>
+  | <html>
+  |   <head>
+  |     <title>t</title>
+  |     <style>
+  |     a {
+  |       colr: red;
+  |     }
+  |     </style>
+  |   </head>
+  |   <body>
+  |     <p id="x">one</p>
+  |     <p id="x">two</p>
+  |     <input type="bogus">
+  |   </body>
+  | </html>
+== web/style.css [css]
+  lsp    cssls
+  diag   L001 error biomejs: lint/correctness/noUnknownProperty
+  format biome-check
+  | a {
+  |   color: red;
+  |   colr: blue;
+  | }
+== web/bad/package.json [json]
+  lsp    jsonls
+  diag   L003 warn  ?: Incorrect type. Expected "string".
+  diag   L004 warn  ?: Incorrect type. Expected "boolean".
+  format biome-check
+  | {
+  |   "name": "x",
+  |   "version": 1,
+  |   "private": "yes"
+  | }
+== proto/chain.proto [proto]
+  lsp    buf_ls
+  diag   L005 error buf-lsp: field number `1` used more than once
+  diag   L006 error buf-lsp: cannot find `Missing` in this scope help: the full
+  format buf
+  | syntax = "proto3";
+  | package scratch.v1;
+  | message Chain {
+  |   repeated double x = 1;
+  |   repeated double v = 1;
+  |   Missing m = 3;
+  | }
+== yaml/.github/workflows/ci.yml [yaml]
+  lsp    yamlls
+  diag   L006 error yaml-schema: GitHub Workflow: 513
+  format yamlfmt
+  | name: ci
+  | on: push
+  | jobs:
+  |   build:
+  |     runs-on: ubuntu-latest
+  |     stepz:
+  |       - uses: actions/checkout@v4
+== yaml/compose.yaml [yaml.docker-compose]
+  lsp    docker_language_server, yamlls
+  diag   L003 error yamllint: indentation
+  diag   L004 error yaml-schema: docker-compose.yml: 513
+  format yamlfmt
+  | services:
+  |   app:
+  |     image: alpine
+  |     bogus_key: 1
+== yaml/plain.yaml [yaml]
+  lsp    yamlls
+  diag   L001 error yamllint: colons
+  diag   L002 error yamllint: commas
+  diag   L002 error yamllint: commas
+  diag   L002 error yamllint: commas
+  diag   L003 error YAML: 0
+  diag   L003 error yamllint: key-duplicates
+  format yamlfmt
+  | a: 1
+  | b: [1, 2, 3]
+  | a: 2
+== toml/Cargo.toml [toml]
+  lsp    tombi
+  diag   L004 error Tombi: type-mismatch
+  diag   L004 error Tombi: type-mismatch
+  diag   L005 error Tombi: key-not-allowed
+  format tombi
+  | [package]
+  | name = "x"
+  | version = "0.1.0"
+  | edition = 2021
+  | bogus = true
+== docker/Dockerfile [dockerfile]
+  lsp    docker_language_server
+  diag   L001 warn  hadolint: DL3006
+  diag   L002 info  hadolint: DL3009
+  diag   L002 info  hadolint: DL3015
+  diag   L002 warn  hadolint: DL3008
+  diag   L003 warn  hadolint: DL3003
+  diag   L003 warn  hadolint: SC2164
+  format dockerfmt
+  | FROM ubuntu
+  | RUN apt-get update && apt-get install -y curl
+  | RUN cd /tmp
+== tf/main.tf [terraform]
+  lsp    tofu_ls
+  diag   L005 warn  tflint: `unused` variable has no type (terraform_typed_var
+  diag   L005 warn  tflint: variable "unused" is declared but not used (terraf
+  diag   L006 warn  tflint: Missing version constraint for provider "null" in
+  format tofu_fmt
+  | terraform {
+  |   required_version = ">= 1.6"
+  | }
+  | variable "unused" {}
+  | resource "null_resource" "x" {
+  |   triggers = { a = "b" }
+  | }
+== tf/empty.tf [terraform]
+  lsp    tofu_ls
+  format tofu_fmt
+  | 
+== md/README.md [markdown]
+  lsp    marksman, render-markdown
+  diag   L001 warn  markdownlint: error MD022/blanks-around-headings Headings should
+  diag   L002 warn  markdownlint: error MD022/blanks-around-headings Headings should
+  diag   L002 warn  markdownlint: error MD022/blanks-around-headings Headings should
+  diag   L003 warn  markdownlint: error MD051/link-fragments Link fragments should b
+  diag   L004 warn  markdownlint: error MD030/list-marker-space Spaces after list ma
+  diag   L004 warn  markdownlint: error MD032/blanks-around-lists Lists should be su
+  format markdownlint-cli2
+  | # Title
+  | 
+  | ## No blank line above
+  | 
+  | [broken](#nope)
+  | 
+  | * item

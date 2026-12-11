@@ -61,4 +61,4 @@ A `.venv` records its absolute path, so after moving the repo, run `uv sync` aga
 ## vitest / jest (`../vitest`, `../jest`)
 
 - `<leader>tn` and `<leader>td` in each. Each project runs only its own adapter.
-- `../gtest` has `Add.Fails`, which fails on purpose, to see a red test.
+- To see a red test, break an assertion, e.g. in `cpp/stack_test.cpp`.

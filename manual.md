@@ -8,8 +8,9 @@ Two kinds of fixture:
 - **Working fixtures** (`run/`): code that builds and passes, for debug and test. See
   [`run/README.md`](run/README.md).
 
-The headless sweep (`_harness/check.lua`, reports in `_harness/report*.txt`) covers attach, diagnostic sources,
-formatter choice and "format changes the file". This pass is the interactive part.
+Run `./check.sh` first, after any upgrade or config change. It compares servers, diagnostics and formatting
+with `_harness/expected.txt`, builds and tests the working projects, and hits a breakpoint with each debug
+adapter. This pass covers what it can't: keymaps, completion, rename, dap-view, the neotest UI and Chrome.
 
 ## LSP / lint / format
 
@@ -18,16 +19,16 @@ fix the type error → `:w` (format on save, `:ConformInfo`). Start nvim **insid
 
 | Row | Files |
 | --- | --- |
-| C | `c/main.c` (`c2/` has `.clang-tidy`: misc-use-internal-linkage) |
+| C | `c/main.c` (`c-tidy/` has `.clang-tidy`: misc-use-internal-linkage) |
 | C++ | `cpp/main.cpp` |
 | CMake | `cmake/CMakeLists.txt` (neocmake hover on `add_executable`, gersemi on save) |
-| Rust | `rust/src/lib.rs` (type error), `rust2/` (clippy needless_return) |
-| Go | `go/main.go` (save adds imports via goimports), `go2/` (errcheck) |
-| Python | `python/main.py` (`py2/` has `[tool.pyrefly]`, so type errors show) |
-| Lua | `lua/init.lua` (no root: lua_ls silent), `lua2/` (has `.luarc.json`) |
+| Rust | `rust/src/lib.rs` (type error), `rust-clippy/` (clippy needless_return) |
+| Go | `go/main.go` (save adds imports via goimports), `go-lint/` (errcheck) |
+| Python | `python/main.py` (`python-typed/` has `[tool.pyrefly]`, so type errors show) |
+| Lua | `lua/init.lua` |
 | Bash | `bash/script.sh` |
 | TS / JS | `web/a.ts`, `web/App.tsx`, `web/a.js` |
-| HTML / CSS / JSON | `web/index.html`, `web/style.css`, `web/bad/package.json` |
+| HTML / CSS / JSON | `web/index.html` (parse errors, so no formatting), `web/page.html`, `web/style.css`, `web/bad/package.json` |
 | Protobuf | `proto/chain.proto` |
 | YAML | `yaml/.github/workflows/ci.yml`, `yaml/compose.yaml`, `yaml/plain.yaml` |
 | TOML | `toml/Cargo.toml` |

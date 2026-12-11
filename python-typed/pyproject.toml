@@ -1,5 +1,5 @@
 [project]
-name="py2"
+name="python-typed"
 version="0.1.0"
 
 [tool.pyrefly]
