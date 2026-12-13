@@ -297,9 +297,9 @@
   | a: 2
 == toml/Cargo.toml [toml]
   lsp    tombi
-  diag   L004 error Tombi: type-mismatch
-  diag   L004 error Tombi: type-mismatch
-  diag   L005 error Tombi: key-not-allowed
+  diag   L004 error Tombi: jsonschema/type-mismatch
+  diag   L004 error Tombi: jsonschema/type-mismatch
+  diag   L005 error Tombi: jsonschema/key-not-allowed
   format tombi
   | [package]
   | name = "x"
