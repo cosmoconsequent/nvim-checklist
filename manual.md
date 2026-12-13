@@ -3,8 +3,8 @@
 Two kinds of fixture:
 
 - **Issue fixtures** (top-level dirs): broken on purpose, with a planted type error, a lint violation and messy
-  formatting. They're the baseline for LSP / lint / format. Edit them freely during a pass, then restore them
-  with `git restore .` so the next pass starts from the same state.
+  formatting. Baseline for LSP / lint / format. Edit freely during a pass, then restore with `git restore .` so
+  the next pass starts from the same state.
 - **Working fixtures** (`run/`): code that builds and passes, for debug and test. See
   [`run/README.md`](run/README.md).
 
@@ -14,7 +14,7 @@ adapter. This pass covers what it can't: keymaps, completion, rename, dap-view, 
 
 ## LSP / lint / format
 
-Per file: `K` · `grd` · `grr` · `grn` · completion → see the planted diagnostics (`[d` shows the source) →
+Per file: `K` · `grd` · `grr` · `grn` · completion → see the planted diagnostics (`[d/]d` shows source) →
 fix the type error → `:w` (format on save, `:ConformInfo`). Start nvim **inside each project dir**.
 
 | Row | Files |

@@ -1,7 +1,7 @@
 # run: debug and test fixtures
 
 Working code for the Debug and Test columns. Each directory is its own project: start nvim inside it.
-Debug keys follow `debug.lua` (`:DapNew` / your launch key, breakpoint, step, dap-view).
+Debug keys follow `debug.lua` (`:DapNew` / launch key, breakpoint, step, dap-view).
 Test keys: `<leader>tn` nearest · `<leader>tf` file · `<leader>td` debug nearest · `<leader>to` output.
 
 ## Setup (once per clone)
