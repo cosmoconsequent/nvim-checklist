@@ -11,7 +11,7 @@ Test keys: `<leader>tn` nearest · `<leader>tf` file · `<leader>td` debug neare
 (cd cpp && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build)
 (cd python && uv sync)
 (cd vite && pnpm install)
-(cd ../vitest && pnpm install) && (cd ../jest && pnpm install)
+(cd vitest && pnpm install)
 ```
 
 A `.venv` records its absolute path, so after moving the repo, run `uv sync` again (here and in `../python`).
@@ -58,7 +58,7 @@ A `.venv` records its absolute path, so after moving the repo, run `uv sync` aga
 - `pnpm dev` (port 5173), then Launch Chrome (port 5173). Breakpoint in `increment` in `src/App.tsx`, click.
 - Attach: start Chrome with the command in the `debug.lua` comment, then Attach to Chrome (port 9222).
 
-## vitest / jest (`../vitest`, `../jest`)
+## vitest (`vitest/`)
 
-- `<leader>tn` and `<leader>td` in each. Each project runs only its own adapter.
+- `<leader>tn` and `<leader>td`.
 - To see a red test, break an assertion, e.g. in `cpp/stack_test.cpp`.

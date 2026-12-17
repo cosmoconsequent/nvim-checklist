@@ -12,8 +12,8 @@ then record a new baseline.
 ## Usage
 
 ```sh
-./check.sh                  # everything, circa 90 seconds
-./check.sh sweep            # or one part: sweep, projects, debug
+./check.sh                  # everything, circa 2 minutes
+./check.sh sweep            # or one part: sweep, projects, debug, neotest
 ./check.sh sweep --update   # accept the current results as the new baseline
 ```
 
@@ -22,6 +22,7 @@ then record a new baseline.
 | `sweep` | Opens each issue fixture headlessly with the real config. Records the attached servers, diagnostics (source, severity, rule, line), the formatter, and the formatted text, then diffs against `_harness/expected.txt`. |
 | `projects` | Builds, lints and tests every working project. |
 | `debug` | Starts each debug adapter through its real configuration and checks it stops at a breakpoint. |
+| `neotest` | With Neovim started at the repo root, runs each test adapter's file, nearest test and debug nearest, and checks that only that adapter claims the file and the tests pass. |
 
 No output from the diff means nothing changed. When an upgrade changes something on purpose, such as a renamed
 rule, review the diff, run `--update`, and commit the new baseline.
@@ -39,7 +40,7 @@ A file that differs is checked again with a longer wait before it counts, so a s
   - `python-typed` has `[tool.pyrefly]`, which pyrefly needs before it reports type errors.
 - **Working fixtures** in `run/`: one small project per language that builds and passes, for the debug and test
   checks. Its [README](run/README.md) lists the manual steps for each.
-- **`_harness/`**: `sweep.lua` and `debug.lua`, which `check.sh` runs inside headless Neovim, and the baseline.
+- **`_harness/`**: `sweep.lua`, `debug.lua` and `neotest.lua`, which `check.sh` runs inside headless Neovim, and the baseline.
 - **[`manual.md`](manual.md)**: what can't be automated, such as keymaps, completion, rename and the debugger and
   test UIs. Worth a pass after a major Neovim or plugin upgrade.
 

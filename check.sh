@@ -6,6 +6,7 @@
 #   ./check.sh sweep            LSP, diagnostics and formatting, compared with _harness/expected.txt
 #   ./check.sh projects         build, lint and test the working projects
 #   ./check.sh debug            hit a breakpoint with each debug adapter
+#   ./check.sh neotest          run, run nearest and debug nearest with each test adapter, from the repo root
 #   ./check.sh sweep --update   accept the current sweep results as the new expected.txt
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
@@ -152,7 +153,6 @@ project_python() { uv sync && uv run pytest -q && ruff check .; }
 project_node() { node fib.js && node fib.ts; }
 project_vite() { node_install && pnpm run build; }
 project_vitest() { node_install && node_modules/.bin/vitest run; }
-project_jest() { node_install && node_modules/.bin/jest; }
 
 # pnpm exits non-zero when it skips a dependency's build script, so the tests decide instead.
 node_install() { [[ -d node_modules ]] || pnpm install --frozen-lockfile || true; }
@@ -170,11 +170,9 @@ project() {
 projects() {
   local name
   echo "projects"
-  for name in c cpp rust go python node vite; do
+  for name in c cpp rust go python node vite vitest; do
     project "$name" "run/$name"
   done
-  project vitest vitest
-  project jest jest
 }
 
 # --- debug ---------------------------------------------------------------------------------------
@@ -214,6 +212,54 @@ debug() {
   debug_one "node ts (js-debug)" run/node fib.ts "Launch file" "[a, b] = [b, a + b];"
 }
 
+# --- neotest -------------------------------------------------------------------------------------
+
+# neotest_one <adapter> <file> <mode> <text on the cursor line> <count> [<status>, default passed]
+# Starts nvim at the repo root, as for a monorepo, so each adapter has to find its own project.
+# The count includes parent positions (a gtest suite, a Rust module, a Go table test).
+neotest_one() {
+  local adapter=$1 file=$2 mode=$3 text=$4 want=$5 status=${6:-passed} line result
+  line=$(grep -nF -m 1 -- "$text" "$ROOT/$file" | cut -d: -f1)
+  OUT=$tmp/neotest ADAPTER=$adapter MODE=$mode LINE=$line PASS=$want STATUS=$status \
+    timeout 120 nvim --headless -n -i NONE "$file" \
+    -c "luafile $HARNESS/neotest.lua" >/dev/null 2>&1 </dev/null
+  result=$(cat "$tmp/neotest" 2>/dev/null || echo "no result: nvim failed or hung")
+  rm -f "$tmp/neotest"
+  if [[ $result == ok ]]; then
+    pass "$adapter $mode"
+  else
+    fail "$adapter $mode: $result"
+  fi
+}
+
+# neotest_each <adapter> <file> <text on a test's first line> <count passing for the file>
+#   [<status of a debugged test>, default passed]
+neotest_each() {
+  neotest_one "$1" "$2" file "$3" "$4"
+  neotest_one "$1" "$2" nearest "$3" 1
+  neotest_one "$1" "$2" debug "$3" 1 "${5:-passed}"
+}
+
+neotest() {
+  echo "neotest"
+  # these need a binary, an environment or node_modules to exist first
+  if ! {
+    (cd run/cpp && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build) &&
+      (cd run/python && uv sync) && (cd run/vitest && node_install)
+  } >"$tmp/neotest-setup.log" 2>&1; then
+    fail "setup"
+    tail -n 15 "$tmp/neotest-setup.log" | sed 's/^/        /'
+    return
+  fi
+  GTEST_EXE=$ROOT/run/cpp/build/stack_test neotest_each neotest-gtest run/cpp/stack_test.cpp \
+    "TEST(Stack, PopsInReverseOrder)" 4
+  WAIT_LSP=rust-analyzer neotest_each rustaceanvim run/rust/src/lib.rs "fn counts_words" 5
+  # neotest-golang doesn't read the results of a debug run, and reports it as skipped
+  neotest_each neotest-golang run/go/main_test.go "func TestIsPalindrome" 5 skipped
+  neotest_each neotest-python run/python/test_stats.py "def test_summarize" 2
+  neotest_each neotest-vitest run/vitest/add.test.ts 'test("adds"' 1
+}
+
 # --- main ----------------------------------------------------------------------------------------
 
 usage() {
@@ -225,7 +271,7 @@ update=false
 parts=()
 for arg in "$@"; do
   case $arg in
-    sweep | projects | debug) parts+=("$arg") ;;
+    sweep | projects | debug | neotest) parts+=("$arg") ;;
     --update) update=true ;;
     *) usage ;;
   esac
@@ -233,7 +279,7 @@ done
 if [[ $update == true && ${parts[*]} != sweep ]]; then
   usage
 fi
-((${#parts[@]})) || parts=(sweep projects debug)
+((${#parts[@]})) || parts=(sweep projects debug neotest)
 
 for part in "${parts[@]}"; do
   case $part in
